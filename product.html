@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk - AmazStore.id</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="navbar-main">
+    <a href="index.html" class="nav-logo">
+      <span class="brand">AmazStore</span><span class="dot">.id</span>
+    </a>
+    <form class="nav-search" onsubmit="handleGlobalSearch(event)">
+      <select id="global-search-cat"><option value="Semua">Semua</option></select>
+      <input type="text" id="global-search-input" placeholder="Cari produk lainnya...">
+      <button type="submit">🔍 Cari</button>
+    </form>
+    <div class="nav-actions">
+      <a href="orders.html" class="nav-item">
+        <span>Halo, Pelanggan</span>
+        <strong>Riwayat Pesanan</strong>
+      </a>
+      <a href="cart.html" class="nav-item nav-cart">
+        <span style="font-size:1.4rem;">🛒</span>
+        <div>
+          <span>Keranjang</span><br>
+          <strong><span class="cart-badge">0</span> Item</strong>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <nav class="navbar-sub">
+    <a href="index.html" class="sub-link">← Kembali ke Katalog</a>
+    <a href="cart.html" class="sub-link">Lihat Keranjang</a>
+    <a href="admin/index.html" class="sub-link admin-btn">⚙️ Panel Admin</a>
+  </nav>
+
+  <main class="container">
+    <div id="product-detail-container" class="detail-box"></div>
+
+    <div class="section-header" style="margin-top: 28px;">
+      <h2>Produk Terkait di Kategori Sama</h2>
+    </div>
+    <section class="product-grid" id="related-grid"></section>
+  </main>
+
+  <footer>
+    <div class="footer-bottom">&copy; 2026 AmazStore.id — Paket Web Marketplace Lengkap.</div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const products = getProducts();
+      const product = products.find(p => p.id === id) || products[0];
+
+      if (!product) {
+        document.getElementById('product-detail-container').innerHTML = '<p>Produk tidak ditemukan.</p>';
+        return;
+      }
+
+      document.title = `${product.name} - AmazStore.id`;
+
+      const specsHtml = (product.specs || []).map(s => `<li style="margin-bottom:6px;">• ${s}</li>`).join('');
+
+      document.getElementById('product-detail-container').innerHTML = `
+        <div class="detail-grid">
+          <div style="background:#f8f9fa; border-radius:6px; padding:16px; display:flex; align-items:center; justify-content:center;">
+            <img src="${product.image}" alt="${product.name}" style="max-width:100%; max-height:380px; object-fit:contain; border-radius:4px;">
+          </div>
+
+          <div>
+            <span class="product-category-tag">${product.category}</span>
+            <h1 style="font-size:1.55rem; margin:6px 0 10px;">${product.name}</h1>
+            <div class="product-rating" style="font-size:0.95rem;">
+              ${renderStars(product.rating)} <span>${product.reviews} ulasan pelanggan</span>
+            </div>
+            <hr style="border:none; border-top:1px solid #eee; margin:14px 0;">
+            <div class="product-price">
+              <span style="font-size:0.85rem; color:var(--text-muted);">Harga Promo:</span><br>
+              <span class="price-current" style="font-size:1.75rem; color:var(--price-red);">${formatRupiah(product.price)}</span>
+              ${product.oldPrice ? `<span class="price-old">${formatRupiah(product.oldPrice)}</span>` : ''}
+            </div>
+            <p style="margin:14px 0; color:#333;">${product.description}</p>
+            <h4 style="margin-bottom:8px;">Spesifikasi & Keunggulan:</h4>
+            <ul style="list-style:none; color:#333; font-size:0.92rem;">${specsHtml}</ul>
+          </div>
+
+          <div style="border:1px solid var(--border-color); border-radius:8px; padding:18px; height:fit-content;">
+            <div style="font-size:1.45rem; font-weight:700; color:var(--price-red); margin-bottom:6px;">
+              ${formatRupiah(product.price)}
+            </div>
+            <p style="font-size:0.86rem; color:#007600; font-weight:600; margin-bottom:10px;">
+              ✓ Stok Tersedia (${product.stock} unit)
+            </p>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
+              Pengiriman cepat & aman dengan garansi perlindungan pembeli.
+            </p>
+
+            <div class="form-group">
+              <label for="buy-qty">Jumlah Pembelian:</label>
+              <input type="number" id="buy-qty" value="1" min="1" max="${product.stock}">
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-yellow" onclick="addDetailToCart('${product.id}', false)">+ Tambah ke Keranjang</button>
+              <button class="btn btn-orange" onclick="addDetailToCart('${product.id}', true)">Beli Sekarang</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+      document.getElementById('related-grid').innerHTML = related.map(p => `
+        <article class="product-card">
+          <a href="product.html?id=${encodeURIComponent(p.id)}" class="product-img-wrap">
+            <img src="${p.image}" alt="${p.name}">
+          </a>
+          <div>
+            <a href="product.html?id=${encodeURIComponent(p.id)}"><h3 class="product-title">${p.name}</h3></a>
+            <div class="product-rating">${renderStars(p.rating)}</div>
+            <div class="product-price"><span class="price-current">${formatRupiah(p.price)}</span></div>
+          </div>
+          <button class="btn btn-yellow" onclick="addToCart('${p.id}', 1)">+ Tambah ke Keranjang</button>
+        </article>
+      `).join('');
+    });
+
+    function addDetailToCart(id, goCheckout) {
+      const qty = Math.max(1, parseInt(document.getElementById('buy-qty').value || '1', 10));
+      addToCart(id, qty);
+      if (goCheckout) {
+        window.location.href = 'cart.html';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang & Checkout - AmazStore.id</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="navbar-main">
+    <a href="index.html" class="nav-logo">
+      <span class="brand">AmazStore</span><span class="dot">.id</span>
+    </a>
+    <div style="flex:1; font-size:1.1rem; font-weight:600;">Keranjang Belanja & Checkout</div>
+    <div class="nav-actions">
+      <a href="orders.html" class="nav-item">
+        <span>Cek Status</span>
+        <strong>Riwayat Pesanan</strong>
+      </a>
+      <a href="index.html" class="nav-item">
+        <span>Belanja Lagi</span>
+        <strong>← Katalog</strong>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="cart-grid">
+      <!-- DAFTAR ITEM KERANJANG -->
+      <div class="detail-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:12px;">
+          <h2>Keranjang Belanja Anda</h2>
+          <span style="color:var(--text-muted); font-size:0.88rem;">Harga</span>
+        </div>
+        <div id="cart-items-list"></div>
+      </div>
+
+      <!-- RINGKASAN & FORM CHECKOUT -->
+      <div class="detail-box" style="height:fit-content;">
+        <h3 style="margin-bottom:12px;">Ringkasan Pesanan</h3>
+
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <input type="text" id="promo-code" placeholder="Kode promo (coba: DISKON10)" style="flex:1; padding:8px; border:1px solid var(--border-color); border-radius:4px;">
+          <button class="btn btn-outline" onclick="applyPromo()">Pakai</button>
+        </div>
+
+        <div style="font-size:0.92rem; line-height:1.9; border-bottom:1px solid #eee; padding-bottom:12px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Subtotal Produk:</span>
+            <strong id="summary-subtotal">Rp 0</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:#007600;">
+            <span>Diskon Promo:</span>
+            <strong id="summary-discount">- Rp 0</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>Ongkos Kirim:</span>
+            <strong id="summary-shipping">Rp 0</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:1.15rem; margin-top:8px; color:var(--price-red);">
+            <span>Total Bayar:</span>
+            <strong id="summary-total">Rp 0</strong>
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:10px;">Data Pengiriman</h4>
+        <form id="checkout-form" onsubmit="processCheckout(event)">
+          <div class="form-group">
+            <label>Nama Penerima *</label>
+            <input type="text" id="cust-name" required placeholder="Nama lengkap penerima">
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp / HP *</label>
+            <input type="tel" id="cust-phone" required placeholder="0812xxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label>Alamat Lengkap *</label>
+            <textarea id="cust-address" rows="2" required placeholder="Nama jalan, nomor rumah, kecamatan, kota"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Kurir Pengiriman</label>
+            <select id="cust-courier" onchange="renderCartPage()">
+              <option value="0">Reguler (Gratis Ongkir - 2-4 Hari)</option>
+              <option value="25000">Express Next Day (+Rp 25.000)</option>
+              <option value="15000">Kargo Hemat (+Rp 15.000)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Metode Pembayaran</label>
+            <select id="cust-payment">
+              <option value="Transfer Bank / Virtual Account">Transfer Bank / Virtual Account</option>
+              <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
+              <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+            </select>
+          </div>
+
+          <div class="card-actions" style="margin-top:16px;">
+            <button type="submit" class="btn btn-yellow">Buat Pesanan Sekarang</button>
+            <button type="button" class="btn btn-orange" onclick="checkoutViaWhatsApp()">Order via WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-bottom">&copy; 2026 AmazStore.id — Paket Web Marketplace Lengkap.</div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    let discountRate = 0;
+
+    function applyPromo() {
+      const code = document.getElementById('promo-code').value.trim().toUpperCase();
+      if (code === 'DISKON10') {
+        discountRate = 0.10;
+        showToast('Kode DISKON10 berhasil diterapkan (Diskon 10%)!');
+      } else {
+        discountRate = 0;
+        showToast('Kode promo tidak valid. Coba: DISKON10');
+      }
+      renderCartPage();
+    }
+
+    function renderCartPage() {
+      const cart = getCart();
+      const listEl = document.getElementById('cart-items-list');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:40px 10px;">
+          <h3>Keranjang belanja Anda masih kosong</h3>
+          <p style="color:var(--text-muted); margin:8px 0 18px;">Yuk jelajahi katalog dan temukan produk terbaik untuk Anda.</p>
+          <a href="index.html" class="btn btn-yellow">Mulai Belanja</a>
+        </div>`;
+      } else {
+        listEl.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div style="flex:1;">
+              <h4 style="margin-bottom:4px;">${item.name}</h4>
+              <div style="font-size:0.8rem; color:#007600; margin-bottom:10px;">Stok Tersedia • Gratis Pengembalian</div>
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="qty-control">
+                  <button onclick="changeQty('${item.id}', -1)">−</button>
+                  <span>${item.qty}</span>
+                  <button onclick="changeQty('${item.id}', 1)">+</button>
+                </div>
+                <a href="javascript:void(0)" onclick="deleteItem('${item.id}')" style="color:var(--link-teal); font-size:0.85rem;">Hapus</a>
+              </div>
+            </div>
+            <div style="font-weight:700; font-size:1.05rem;">
+              ${formatRupiah(item.price * item.qty)}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const discount = Math.round(subtotal * discountRate);
+      const shipping = cart.length > 0 ? parseInt(document.getElementById('cust-courier').value || '0', 10) : 0;
+      const total = Math.max(0, subtotal - discount + shipping);
+
+      document.getElementById('summary-subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('summary-discount').textContent = `- ${formatRupiah(discount)}`;
+      document.getElementById('summary-shipping').textContent = shipping === 0 ? 'GRATIS' : formatRupiah(shipping);
+      document.getElementById('summary-total').textContent = formatRupiah(total);
+    }
+
+    function changeQty(id, delta) {
+      updateCartQty(id, delta);
+      renderCartPage();
+    }
+
+    function deleteItem(id) {
+      removeFromCart(id);
+      renderCartPage();
+    }
+
+    function buildOrderPayload() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Keranjang belanja masih kosong!');
+        return null;
+      }
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      if (!name || !phone || !address) {
+        alert('Mohon lengkapi Nama, Nomor HP, dan Alamat pengiriman.');
+        return null;
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const discount = Math.round(subtotal * discountRate);
+      const shipping = parseInt(document.getElementById('cust-courier').value || '0', 10);
+      const total = subtotal - discount + shipping;
+
+      return {
+        orderId: 'INV-' + Date.now().toString().slice(-6),
+        date: new Date().toLocaleString('id-ID'),
+        customer: { name, phone, address },
+        courier: document.getElementById('cust-courier').selectedOptions[0].text,
+        payment: document.getElementById('cust-payment').value,
+        items: cart,
+        subtotal,
+        discount,
+        shipping,
+        total,
+        status: 'Menunggu Konfirmasi'
+      };
+    }
+
+    function processCheckout(e) {
+      e.preventDefault();
+      const order = buildOrderPayload();
+      if (!order) return;
+
+      saveOrder(order);
+      saveCart([]);
+      alert(`Pesanan berhasil dibuat! Nomor Invoice: ${order.orderId}`);
+      window.location.href = 'orders.html';
+    }
+
+    function checkoutViaWhatsApp() {
+      const order = buildOrderPayload();
+      if (!order) return;
+
+      saveOrder(order);
+      saveCart([]);
+
+      const itemLines = order.items.map((i, idx) => `${idx + 1}. ${i.name} (${i.qty}x) = ${formatRupiah(i.price * i.qty)}`).join('%0A');
+      const msg = `Halo *${STORE_CONFIG.storeName}*, saya ingin konfirmasi pesanan:%0A%0A` +
+        `*No. Invoice:* ${order.orderId}%0A` +
+        `*Nama:* ${order.customer.name}%0A` +
+        `*Alamat:* ${order.customer.address}%0A` +
+        `*Pembayaran:* ${order.payment}%0A%0A` +
+        `*Daftar Produk:*%0A${itemLines}%0A%0A` +
+        `*Total Pembayaran:* ${formatRupiah(order.total)}`;
+
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+      window.location.href = 'orders.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCartPage);
+  </script>
+</body>
+</html>

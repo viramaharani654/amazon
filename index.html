@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmazStore.id - Belanja Online Lengkap, Cepat & Terpercaya</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR UTAMA -->
+  <header class="navbar-main">
+    <a href="index.html" class="nav-logo">
+      <span class="brand">AmazStore</span><span class="dot">.id</span>
+    </a>
+
+    <div class="nav-location">
+      <span>Kirim ke</span>
+      <strong>📍 Seluruh Indonesia</strong>
+    </div>
+
+    <form class="nav-search" onsubmit="applySearchFromHeader(event)">
+      <select id="global-search-cat" aria-label="Kategori">
+        <option value="Semua">Semua</option>
+      </select>
+      <input type="text" id="global-search-input" placeholder="Cari produk, merek, atau kategori...">
+      <button type="submit">🔍 Cari</button>
+    </form>
+
+    <div class="nav-actions">
+      <a href="orders.html" class="nav-item">
+        <span>Halo, Pelanggan</span>
+        <strong>Riwayat Pesanan</strong>
+      </a>
+      <a href="cart.html" class="nav-item nav-cart">
+        <span style="font-size:1.4rem;">🛒</span>
+        <div>
+          <span>Keranjang</span><br>
+          <strong><span class="cart-badge">0</span> Item</strong>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- SUB NAVBAR -->
+  <nav class="navbar-sub" id="sub-category-bar">
+    <span class="sub-link active" onclick="filterCategory('Semua', this)">☰ Semua Kategori</span>
+    <span class="sub-link" onclick="filterCategory('Elektronik', this)">Elektronik</span>
+    <span class="sub-link" onclick="filterCategory('Gadget & Aksesoris', this)">Gadget & Aksesoris</span>
+    <span class="sub-link" onclick="filterCategory('Rumah & Dapur', this)">Rumah & Dapur</span>
+    <span class="sub-link" onclick="filterCategory('Kantor & Furnitur', this)">Kantor & Furnitur</span>
+    <span class="sub-link" onclick="filterCategory('Fashion & Olahraga', this)">Fashion & Olahraga</span>
+    <span class="sub-link" onclick="filterCategory('Perkakas & Industri', this)">Perkakas & Industri</span>
+    <a href="admin/index.html" class="sub-link admin-btn">⚙️ Panel Admin</a>
+  </nav>
+
+  <!-- HERO SLIDER -->
+  <section class="hero-wrapper">
+    <div class="hero-slide active" style="background: linear-gradient(120deg, #131921 0%, #232f3e 55%, #37475a 100%);">
+      <div class="hero-content">
+        <span class="hero-tag">MEGA SALE AKHIR TAHUN</span>
+        <h1>Upgrade Gadget & Elektronik Favoritmu</h1>
+        <p>Diskon hingga 30% untuk laptop, headphone ANC, dan kamera mirrorless dengan pengiriman cepat ke seluruh Indonesia.</p>
+        <button class="btn btn-orange" onclick="filterCategory('Elektronik')">Belanja Elektronik Sekarang</button>
+      </div>
+    </div>
+
+    <div class="hero-slide" style="background: linear-gradient(120deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);">
+      <div class="hero-content">
+        <span class="hero-tag">RUMAH & KANTOR NYAMAN</span>
+        <h1>Peralatan Dapur Modern & Kursi Ergonomis</h1>
+        <p>Ciptakan ruang kerja produktif dan dapur estetik dengan koleksi pilihan kualitas terbaik.</p>
+        <button class="btn btn-yellow" onclick="filterCategory('Kantor & Furnitur')">Lihat Koleksi Furnitur</button>
+      </div>
+    </div>
+
+    <div class="hero-controls">
+      <button class="hero-btn" onclick="changeSlide(-1)">‹</button>
+      <button class="hero-btn" onclick="changeSlide(1)">›</button>
+    </div>
+  </section>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container overlap-hero">
+    <!-- KARTU SOROTAN KATEGORI -->
+    <section class="category-cards" id="highlight-section">
+      <div class="cat-box">
+        <div>
+          <h3>Elektronik & Laptop</h3>
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80" alt="Elektronik" class="cat-box-img">
+        </div>
+        <a href="javascript:void(0)" onclick="filterCategory('Elektronik')">Jelajahi Elektronik →</a>
+      </div>
+      <div class="cat-box">
+        <div>
+          <h3>Peralatan Rumah & Kopi</h3>
+          <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=500&q=80" alt="Rumah & Dapur" class="cat-box-img">
+        </div>
+        <a href="javascript:void(0)" onclick="filterCategory('Rumah & Dapur')">Lihat Peralatan Dapur →</a>
+      </div>
+      <div class="cat-box">
+        <div>
+          <h3>Perkakas & Bengkel</h3>
+          <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=500&q=80" alt="Perkakas" class="cat-box-img">
+        </div>
+        <a href="javascript:void(0)" onclick="filterCategory('Perkakas & Industri')">Cek Katalog Perkakas →</a>
+      </div>
+      <div class="cat-box">
+        <div>
+          <h3>Fashion & Lari</h3>
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Olahraga" class="cat-box-img">
+        </div>
+        <a href="javascript:void(0)" onclick="filterCategory('Fashion & Olahraga')">Belanja Sepatu & Sport →</a>
+      </div>
+    </section>
+
+    <!-- HEADER DAFTAR PRODUK -->
+    <div class="section-header">
+      <div>
+        <h2 id="catalog-title">Rekomendasi Produk Pilihan</h2>
+        <small id="catalog-count" style="color: var(--text-muted);">Menampilkan semua produk</small>
+      </div>
+      <div class="sort-bar">
+        <label for="sort-select">Urutkan:</label>
+        <select id="sort-select" onchange="renderCatalog()">
+          <option value="featured">Paling Relevan</option>
+          <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+          <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+          <option value="rating">Rating Pelanggan Tertinggi</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- GRID PRODUK -->
+    <section class="product-grid" id="product-grid"></section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">Kembali ke atas ↑</div>
+    <div class="footer-grid">
+      <div>
+        <h4>Tentang AmazStore</h4>
+        <ul>
+          <li>Profil Perusahaan</li>
+          <li>Karir & Kemitraan</li>
+          <li>Program Afiliasi</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Layanan Pelanggan</h4>
+        <ul>
+          <li><a href="orders.html">Lacak Pesanan Anda</a></li>
+          <li>Kebijakan Pengembalian</li>
+          <li>Pusat Bantuan 24/7</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Metode Pembayaran</h4>
+        <ul>
+          <li>Transfer Bank Virtual Account</li>
+          <li>QRIS & E-Wallet</li>
+          <li>Bayar di Tempat (COD)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelola Toko</h4>
+        <ul>
+          <li><a href="admin/index.html">Masuk ke Panel Admin</a></li>
+          <li>Tambah & Kelola Produk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 AmazStore.id — Paket Web Marketplace Lengkap. Semua hak dilindungi.
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    let currentCategory = 'Semua';
+    let currentQuery = '';
+    let slideIndex = 0;
+
+    function changeSlide(dir) {
+      const slides = document.querySelectorAll('.hero-slide');
+      slides[slideIndex].classList.remove('active');
+      slideIndex = (slideIndex + dir + slides.length) % slides.length;
+      slides[slideIndex].classList.add('active');
+    }
+
+    setInterval(() => changeSlide(1), 6000);
+
+    function filterCategory(category, el = null) {
+      currentCategory = category;
+      document.getElementById('global-search-cat').value = category;
+      if (el) {
+        document.querySelectorAll('#sub-category-bar .sub-link').forEach(btn => btn.classList.remove('active'));
+        el.classList.add('active');
+      }
+      renderCatalog();
+      document.getElementById('catalog-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function applySearchFromHeader(e) {
+      e.preventDefault();
+      currentQuery = document.getElementById('global-search-input').value.trim();
+      currentCategory = document.getElementById('global-search-cat').value;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      let products = [...getProducts()];
+      const sortBy = document.getElementById('sort-select').value;
+
+      if (currentCategory && currentCategory !== 'Semua') {
+        products = products.filter(p => p.category === currentCategory);
+      }
+
+      if (currentQuery) {
+        const q = currentQuery.toLowerCase();
+        products = products.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.description && p.description.toLowerCase().includes(q))
+        );
+      }
+
+      if (sortBy === 'price-asc') products.sort((a, b) => a.price - b.price);
+      if (sortBy === 'price-desc') products.sort((a, b) => b.price - a.price);
+      if (sortBy === 'rating') products.sort((a, b) => b.rating - a.rating);
+
+      const titleEl = document.getElementById('catalog-title');
+      const countEl = document.getElementById('catalog-count');
+      titleEl.textContent = currentQuery
+        ? `Hasil Pencarian: "${currentQuery}"`
+        : (currentCategory === 'Semua' ? 'Rekomendasi Produk Pilihan' : `Kategori: ${currentCategory}`);
+      countEl.textContent = `Menampilkan ${products.length} produk tersedia`;
+
+      const grid = document.getElementById('product-grid');
+      if (products.length === 0) {
+        grid.innerHTML = `<div class="detail-box" style="grid-column: 1/-1; text-align:center; padding:40px;">
+          <h3>Produk tidak ditemukan</h3>
+          <p style="color:var(--text-muted); margin:10px 0 18px;">Coba gunakan kata kunci lain atau tampilkan semua kategori.</p>
+          <button class="btn btn-yellow" onclick="resetFilters()">Reset Pencarian</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = products.map(p => `
+        <article class="product-card">
+          ${p.badge ? `<span class="badge-deal">${p.badge}</span>` : ''}
+          <a href="product.html?id=${encodeURIComponent(p.id)}" class="product-img-wrap">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+          </a>
+          <div>
+            <span class="product-category-tag">${p.category}</span>
+            <a href="product.html?id=${encodeURIComponent(p.id)}">
+              <h3 class="product-title">${p.name}</h3>
+            </a>
+            <div class="product-rating">${renderStars(p.rating)} <span>(${p.reviews})</span></div>
+            <div class="product-price">
+              <span class="price-current">${formatRupiah(p.price)}</span>
+              ${p.oldPrice ? `<span class="price-old">${formatRupiah(p.oldPrice)}</span>` : ''}
+            </div>
+            <div class="shipping-note"><strong>Gratis Ongkir</strong> • Stok: ${p.stock} unit</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-yellow" onclick="addToCart('${p.id}', 1)">+ Tambah ke Keranjang</button>
+            <a href="product.html?id=${encodeURIComponent(p.id)}" class="btn btn-outline">Lihat Detail</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function resetFilters() {
+      currentCategory = 'Semua';
+      currentQuery = '';
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('global-search-cat').value = 'Semua';
+      renderCatalog();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q')) {
+        currentQuery = params.get('q');
+        document.getElementById('global-search-input').value = currentQuery;
+      }
+      if (params.get('cat')) {
+        currentCategory = params.get('cat');
+        document.getElementById('global-search-cat').value = currentCategory;
+      }
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
