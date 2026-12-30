@@ -3,74 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AmazStore.id - Belanja Online Lengkap, Cepat & Terpercaya</title>
+  <title>Berkah Jaya — Katalog Bengkel Las, Kanopi, Pagar & Mezzanine</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    @media (max-width: 720px) {
+      .nav-greeting { display: none; }
+      .nav-logo span.brand { font-size: 1.2rem; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- NAVBAR UTAMA -->
   <header class="navbar-main">
     <a href="index.html" class="nav-logo">
-      <span class="brand">AmazStore</span><span class="dot">.id</span>
+      <span class="brand">Berkah Jaya</span><span class="dot">.las</span>
     </a>
 
     <div class="nav-location">
-      <span>Kirim ke</span>
-      <strong>📍 Seluruh Indonesia</strong>
+      <span>Area Layanan</span>
+      <strong>📍 Ciamis, Bekasi & Jabar</strong>
     </div>
 
     <form class="nav-search" onsubmit="applySearchFromHeader(event)">
       <select id="global-search-cat" aria-label="Kategori">
         <option value="Semua">Semua</option>
       </select>
-      <input type="text" id="global-search-input" placeholder="Cari produk, merek, atau kategori...">
+      <input type="text" id="global-search-input" placeholder="Cari pagar hollow, kanopi kremona, tangga, mezzanine...">
       <button type="submit">🔍 Cari</button>
     </form>
 
     <div class="nav-actions">
       <a href="orders.html" class="nav-item">
-        <span>Halo, Pelanggan</span>
-        <strong>Riwayat Pesanan</strong>
+        <span class="nav-greeting">Halo, Berkah Jaya</span>
+        <strong>Riwayat RAB</strong>
       </a>
       <a href="cart.html" class="nav-item nav-cart">
-        <span style="font-size:1.4rem;">🛒</span>
+        <span style="font-size:1.35rem;">🛒</span>
         <div>
-          <span>Keranjang</span><br>
-          <strong><span class="cart-badge">0</span> Item</strong>
+          <span class="nav-greeting">Keranjang</span>
+          <strong><span class="cart-badge">0</span></strong>
         </div>
       </a>
     </div>
   </header>
 
-  <!-- SUB NAVBAR -->
   <nav class="navbar-sub" id="sub-category-bar">
-    <span class="sub-link active" onclick="filterCategory('Semua', this)">☰ Semua Kategori</span>
-    <span class="sub-link" onclick="filterCategory('Elektronik', this)">Elektronik</span>
-    <span class="sub-link" onclick="filterCategory('Gadget & Aksesoris', this)">Gadget & Aksesoris</span>
-    <span class="sub-link" onclick="filterCategory('Rumah & Dapur', this)">Rumah & Dapur</span>
-    <span class="sub-link" onclick="filterCategory('Kantor & Furnitur', this)">Kantor & Furnitur</span>
-    <span class="sub-link" onclick="filterCategory('Fashion & Olahraga', this)">Fashion & Olahraga</span>
-    <span class="sub-link" onclick="filterCategory('Perkakas & Industri', this)">Perkakas & Industri</span>
+    <span class="sub-link active" onclick="filterCategory('Semua', this)">☰ Semua Layanan</span>
+    <span class="sub-link" onclick="filterCategory('Pagar & Pintu', this)">Pagar & Pintu</span>
+    <span class="sub-link" onclick="filterCategory('Kanopi', this)">Kanopi</span>
+    <span class="sub-link" onclick="filterCategory('Trallis & Pengaman', this)">Tralis & Pengaman</span>
+    <span class="sub-link" onclick="filterCategory('Railing & Tangga', this)">Railing & Tangga</span>
+    <span class="sub-link" onclick="filterCategory('Mezzanine & Rangka', this)">Mezzanine & Rangka</span>
+    <span class="sub-link" onclick="filterCategory('Furnitur Industrial', this)">Furnitur Industrial</span>
     <a href="admin/index.html" class="sub-link admin-btn">⚙️ Panel Admin</a>
   </nav>
 
-  <!-- HERO SLIDER -->
   <section class="hero-wrapper">
     <div class="hero-slide active" style="background: linear-gradient(120deg, #131921 0%, #232f3e 55%, #37475a 100%);">
       <div class="hero-content">
-        <span class="hero-tag">MEGA SALE AKHIR TAHUN</span>
-        <h1>Upgrade Gadget & Elektronik Favoritmu</h1>
-        <p>Diskon hingga 30% untuk laptop, headphone ANC, dan kamera mirrorless dengan pengiriman cepat ke seluruh Indonesia.</p>
-        <button class="btn btn-orange" onclick="filterCategory('Elektronik')">Belanja Elektronik Sekarang</button>
+        <span class="hero-tag">STANDAR BENGKEL LAS & KONSTRUKSI</span>
+        <h1>Pagar, Kanopi Kremona & Mezzanine Presisi</h1>
+        <p>Material terukur (Hollow, WF, UNP, GRC, Kaca Tempered), finishing Epoxy & spray gun, siap survei dan kirim WA langsung.</p>
+        <button class="btn btn-orange" onclick="filterCategory('Mezzanine & Rangka')">Lihat Mezzanine & Rangka</button>
       </div>
     </div>
 
     <div class="hero-slide" style="background: linear-gradient(120deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);">
       <div class="hero-content">
-        <span class="hero-tag">RUMAH & KANTOR NYAMAN</span>
-        <h1>Peralatan Dapur Modern & Kursi Ergonomis</h1>
-        <p>Ciptakan ruang kerja produktif dan dapur estetik dengan koleksi pilihan kualitas terbaik.</p>
-        <button class="btn btn-yellow" onclick="filterCategory('Kantor & Furnitur')">Lihat Koleksi Furnitur</button>
+        <span class="hero-tag">FINISHING ANTI-KARAT</span>
+        <h1>Pagar Hollow, Woodplank GRC & Cutting Laser</h1>
+        <p>Sambungan las digerinda rata, dempul besi, cat dasar Zinc Chromate/Epoxy, dan komponen gerbang heavy-duty.</p>
+        <button class="btn btn-yellow" onclick="filterCategory('Pagar & Pintu')">Belanja Pagar & Pintu</button>
       </div>
     </div>
 
@@ -80,99 +83,94 @@
     </div>
   </section>
 
-  <!-- KONTEN UTAMA -->
   <main class="container overlap-hero">
-    <!-- KARTU SOROTAN KATEGORI -->
     <section class="category-cards" id="highlight-section">
       <div class="cat-box">
         <div>
-          <h3>Elektronik & Laptop</h3>
-          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80" alt="Elektronik" class="cat-box-img">
+          <h3>Pagar & Pintu</h3>
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=500&q=80" alt="Pagar & Pintu" class="cat-box-img">
         </div>
-        <a href="javascript:void(0)" onclick="filterCategory('Elektronik')">Jelajahi Elektronik →</a>
+        <a href="javascript:void(0)" onclick="filterCategory('Pagar & Pintu')">Jelajahi Pagar & Pintu →</a>
       </div>
       <div class="cat-box">
         <div>
-          <h3>Peralatan Rumah & Kopi</h3>
-          <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=500&q=80" alt="Rumah & Dapur" class="cat-box-img">
+          <h3>Kanopi Single & Kremona</h3>
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" alt="Kanopi" class="cat-box-img">
         </div>
-        <a href="javascript:void(0)" onclick="filterCategory('Rumah & Dapur')">Lihat Peralatan Dapur →</a>
+        <a href="javascript:void(0)" onclick="filterCategory('Kanopi')">Lihat Kanopi →</a>
       </div>
       <div class="cat-box">
         <div>
-          <h3>Perkakas & Bengkel</h3>
-          <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=500&q=80" alt="Perkakas" class="cat-box-img">
+          <h3>Railing & Tangga</h3>
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=500&q=80" alt="Tangga" class="cat-box-img">
         </div>
-        <a href="javascript:void(0)" onclick="filterCategory('Perkakas & Industri')">Cek Katalog Perkakas →</a>
+        <a href="javascript:void(0)" onclick="filterCategory('Railing & Tangga')">Cek Tangga & Railing →</a>
       </div>
       <div class="cat-box">
         <div>
-          <h3>Fashion & Lari</h3>
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Olahraga" class="cat-box-img">
+          <h3>Mezzanine & Toren</h3>
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=500&q=80" alt="Mezzanine" class="cat-box-img">
         </div>
-        <a href="javascript:void(0)" onclick="filterCategory('Fashion & Olahraga')">Belanja Sepatu & Sport →</a>
+        <a href="javascript:void(0)" onclick="filterCategory('Mezzanine & Rangka')">Lihat Mezzanine →</a>
       </div>
     </section>
 
-    <!-- HEADER DAFTAR PRODUK -->
     <div class="section-header">
       <div>
-        <h2 id="catalog-title">Rekomendasi Produk Pilihan</h2>
-        <small id="catalog-count" style="color: var(--text-muted);">Menampilkan semua produk</small>
+        <h2 id="catalog-title">Katalog Layanan & Spesifikasi Teknis</h2>
+        <small id="catalog-count" style="color: var(--text-muted);">Menampilkan semua layanan</small>
       </div>
       <div class="sort-bar">
         <label for="sort-select">Urutkan:</label>
         <select id="sort-select" onchange="renderCatalog()">
           <option value="featured">Paling Relevan</option>
-          <option value="price-asc">Harga: Terendah ke Tertinggi</option>
-          <option value="price-desc">Harga: Tertinggi ke Terendah</option>
-          <option value="rating">Rating Pelanggan Tertinggi</option>
+          <option value="price-asc">Estimasi: Terendah ke Tertinggi</option>
+          <option value="price-desc">Estimasi: Tertinggi ke Terendah</option>
+          <option value="rating">Rating Tertinggi</option>
         </select>
       </div>
     </div>
 
-    <!-- GRID PRODUK -->
     <section class="product-grid" id="product-grid"></section>
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">Kembali ke atas ↑</div>
     <div class="footer-grid">
       <div>
-        <h4>Tentang AmazStore</h4>
+        <h4>Berkah Jaya Las & Konstruksi</h4>
         <ul>
-          <li>Profil Perusahaan</li>
-          <li>Karir & Kemitraan</li>
-          <li>Program Afiliasi</li>
+          <li>Jl. Sukasari No.113, Cimari, Cikoneng, Ciamis</li>
+          <li>WA: 0821-3059-2290 / 0813-2022-1505</li>
+          <li>Layanan Ciamis, Bekasi & Jabodetabek</li>
         </ul>
       </div>
       <div>
         <h4>Layanan Pelanggan</h4>
         <ul>
-          <li><a href="orders.html">Lacak Pesanan Anda</a></li>
-          <li>Kebijakan Pengembalian</li>
-          <li>Pusat Bantuan 24/7</li>
+          <li><a href="orders.html">Riwayat Estimasi / Pesanan</a></li>
+          <li>Survei & Pengukuran Lokasi</li>
+          <li>Garansi Las & Finishing</li>
         </ul>
       </div>
       <div>
-        <h4>Metode Pembayaran</h4>
+        <h4>Finishing Standar Bengkel</h4>
         <ul>
-          <li>Transfer Bank Virtual Account</li>
-          <li>QRIS & E-Wallet</li>
-          <li>Bayar di Tempat (COD)</li>
+          <li>Primer: Zinc Chromate / Epoxy</li>
+          <li>Top Coat: Cat Minyak / Spray Gun</li>
+          <li>Angkur, Dynabolt & Sealant Netral</li>
         </ul>
       </div>
       <div>
-        <h4>Kelola Toko</h4>
+        <h4>Kelola Katalog</h4>
         <ul>
-          <li><a href="admin/index.html">Masuk ke Panel Admin</a></li>
-          <li>Tambah & Kelola Produk</li>
+          <li><a href="admin/index.html">Panel Admin Produk</a></li>
+          <li>Export / Backup JSON</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      &copy; 2026 AmazStore.id — Paket Web Marketplace Lengkap. Semua hak dilindungi.
+      &copy; 2026 Berkah Jaya — Katalog Fabrikasi Besi & Konstruksi.
     </div>
   </footer>
 
@@ -235,13 +233,13 @@
       const countEl = document.getElementById('catalog-count');
       titleEl.textContent = currentQuery
         ? `Hasil Pencarian: "${currentQuery}"`
-        : (currentCategory === 'Semua' ? 'Rekomendasi Produk Pilihan' : `Kategori: ${currentCategory}`);
-      countEl.textContent = `Menampilkan ${products.length} produk tersedia`;
+        : (currentCategory === 'Semua' ? 'Katalog Layanan & Spesifikasi Teknis' : `Kategori: ${currentCategory}`);
+      countEl.textContent = `Menampilkan ${products.length} item tersedia`;
 
       const grid = document.getElementById('product-grid');
       if (products.length === 0) {
         grid.innerHTML = `<div class="detail-box" style="grid-column: 1/-1; text-align:center; padding:40px;">
-          <h3>Produk tidak ditemukan</h3>
+          <h3>Layanan tidak ditemukan</h3>
           <p style="color:var(--text-muted); margin:10px 0 18px;">Coba gunakan kata kunci lain atau tampilkan semua kategori.</p>
           <button class="btn btn-yellow" onclick="resetFilters()">Reset Pencarian</button>
         </div>`;
@@ -262,13 +260,14 @@
             <div class="product-rating">${renderStars(p.rating)} <span>(${p.reviews})</span></div>
             <div class="product-price">
               <span class="price-current">${formatRupiah(p.price)}</span>
+              <small style="color:var(--text-muted);">/ ${p.unit || 'unit'}</small>
               ${p.oldPrice ? `<span class="price-old">${formatRupiah(p.oldPrice)}</span>` : ''}
             </div>
-            <div class="shipping-note"><strong>Gratis Ongkir</strong> • Stok: ${p.stock} unit</div>
+            <div class="shipping-note"><strong>Survei & Ukur</strong> • Slot: ${p.stock} proyek</div>
           </div>
           <div class="card-actions">
-            <button class="btn btn-yellow" onclick="addToCart('${p.id}', 1)">+ Tambah ke Keranjang</button>
-            <a href="product.html?id=${encodeURIComponent(p.id)}" class="btn btn-outline">Lihat Detail</a>
+            <button class="btn btn-yellow" onclick="addToCart('${p.id}', 1)">+ Tambah ke Estimasi</button>
+            <a href="product.html?id=${encodeURIComponent(p.id)}" class="btn btn-outline">Detail Teknis</a>
           </div>
         </article>
       `).join('');

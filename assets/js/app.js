@@ -1,9 +1,9 @@
 // Core Marketplace Logic (Catalog, Cart, Search, Orders, Admin Sync)
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'amazstore_products_v1',
-  CART: 'amazstore_cart_v1',
-  ORDERS: 'amazstore_orders_v1'
+  PRODUCTS: 'berkahjaya_products_v1',
+  CART: 'berkahjaya_cart_v1',
+  ORDERS: 'berkahjaya_orders_v1'
 };
 
 // Initialize Products

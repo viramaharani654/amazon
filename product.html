@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Detail Produk - AmazStore.id</title>
+  <title>Detail Produk - Berkah Jaya.las</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <header class="navbar-main">
     <a href="index.html" class="nav-logo">
-      <span class="brand">AmazStore</span><span class="dot">.id</span>
+      <span class="brand">Berkah Jaya</span><span class="dot">.las</span>
     </a>
     <form class="nav-search" onsubmit="handleGlobalSearch(event)">
       <select id="global-search-cat"><option value="Semua">Semua</option></select>
@@ -47,7 +47,7 @@
   </main>
 
   <footer>
-    <div class="footer-bottom">&copy; 2026 AmazStore.id — Paket Web Marketplace Lengkap.</div>
+    <div class="footer-bottom">&copy; 2026 Berkah Jaya.las — Paket Web Marketplace Lengkap.</div>
   </footer>
 
   <script src="assets/js/data.js"></script>
@@ -57,14 +57,14 @@
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
       const products = getProducts();
-      const product = products.find(p => p.id === id) || products[0];
+      const product = products.find(p => p.las === id) || products[0];
 
       if (!product) {
         document.getElementById('product-detail-container').innerHTML = '<p>Produk tidak ditemukan.</p>';
         return;
       }
 
-      document.title = `${product.name} - AmazStore.id`;
+      document.title = `${product.name} - Berkah Jaya.las`;
 
       const specsHtml = (product.specs || []).map(s => `<li style="margin-bottom:6px;">• ${s}</li>`).join('');
 
@@ -108,25 +108,25 @@
             </div>
 
             <div class="card-actions">
-              <button class="btn btn-yellow" onclick="addDetailToCart('${product.id}', false)">+ Tambah ke Keranjang</button>
-              <button class="btn btn-orange" onclick="addDetailToCart('${product.id}', true)">Beli Sekarang</button>
+              <button class="btn btn-yellow" onclick="addDetailToCart('${product.las}', false)">+ Tambah ke Keranjang</button>
+              <button class="btn btn-orange" onclick="addDetailToCart('${product.las}', true)">Beli Sekarang</button>
             </div>
           </div>
         </div>
       `;
 
-      const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+      const related = products.filter(p => p.category === product.category && p.las !== product.las).slice(0, 4);
       document.getElementById('related-grid').innerHTML = related.map(p => `
         <article class="product-card">
-          <a href="product.html?id=${encodeURIComponent(p.id)}" class="product-img-wrap">
+          <a href="product.html?id=${encodeURIComponent(p.las)}" class="product-img-wrap">
             <img src="${p.image}" alt="${p.name}">
           </a>
           <div>
-            <a href="product.html?id=${encodeURIComponent(p.id)}"><h3 class="product-title">${p.name}</h3></a>
+            <a href="product.html?id=${encodeURIComponent(p.las)}"><h3 class="product-title">${p.name}</h3></a>
             <div class="product-rating">${renderStars(p.rating)}</div>
             <div class="product-price"><span class="price-current">${formatRupiah(p.price)}</span></div>
           </div>
-          <button class="btn btn-yellow" onclick="addToCart('${p.id}', 1)">+ Tambah ke Keranjang</button>
+          <button class="btn btn-yellow" onclick="addToCart('${p.las}', 1)">+ Tambah ke Keranjang</button>
         </article>
       `).join('');
     });
